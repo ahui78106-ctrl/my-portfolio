@@ -1,104 +1,585 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的GitHub主页</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* 动态渐变背景 */
-        body {
+        * {
             margin: 0;
             padding: 0;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(120deg, #1100ff, #00d4ff, #8800ff);
-            background-size: 300% 300%;
-            animation: gradientMove 8s ease infinite;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
         }
-
-        @keyframes gradientMove {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --border-color: #30363d;
+            --text-primary: #f0f6fc;
+            --text-secondary: #8b949e;
+            --text-link: #58a6ff;
+            --accent-green: #238636;
+            --accent-blue: #1f6feb;
+            --accent-purple: #8957e5;
         }
-
-        /* 玻璃态卡片 */
-        .card {
-            width: 360px;
-            padding: 35px;
-            border-radius: 18px;
-            backdrop-filter: blur(18px);
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            text-align: center;
-            color: white;
-            box-shadow: 0 8px 35px rgba(0,0,0,0.2);
-        }
-
-        .avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.3);
-            margin: 0 auto 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .name {
-            font-size: 28px;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .bio {
-            font-size: 16px;
-            opacity: 0.8;
-            margin-bottom: 25px;
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
             line-height: 1.5;
         }
-
-        .button {
-            display: inline-block;
-            padding: 12px 20px;
-            background: rgba(255,255,255,0.25);
-            border-radius: 10px;
-            font-size: 16px;
-            color: white;
-            text-decoration: none;
-            border: 1px solid rgba(255,255,255,0.4);
-            transition: 0.3s;
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
         }
-
-        .button:hover {
-            background: rgba(255,255,255,0.45);
+        
+        /* 头部导航 */
+        header {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .logo i {
+            color: var(--text-primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+        
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--text-link);
+        }
+        
+        /* 主要内容 */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 24px;
+            padding: 32px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* 个人资料卡片 */
+        .profile-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 24px;
+            position: sticky;
+            top: 90px;
+            height: fit-content;
+        }
+        
+        .avatar {
+            width: 100%;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+        
+        .username {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .user-handle {
+            color: var(--text-secondary);
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+        
+        .bio {
+            font-size: 14px;
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+        }
+        
+        .stats {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 14px;
+        }
+        
+        .stat-count {
+            font-weight: 600;
+        }
+        
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+        
+        .profile-link {
+            display: block;
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 16px;
+            text-align: center;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 16px;
+            transition: background-color 0.2s;
+        }
+        
+        .profile-link:hover {
+            background-color: var(--border-color);
+        }
+        
+        /* 项目部分 */
+        .projects-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .projects-header h2 {
+            font-size: 20px;
+        }
+        
+        .new-project-btn {
+            background-color: var(--accent-green);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .new-project-btn:hover {
+            background-color: #2ea043;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+        }
+        
+        @media (max-width: 768px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* 项目卡片 */
+        .project-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            transition: border-color 0.2s;
+        }
+        
+        .project-card:hover {
+            border-color: var(--text-secondary);
+        }
+        
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .project-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-link);
+            text-decoration: none;
+        }
+        
+        .project-title:hover {
+            text-decoration: underline;
+        }
+        
+        .project-star {
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .project-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            height: 40px;
+            overflow: hidden;
+        }
+        
+        .project-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .project-language {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+        }
+        
+        .language-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .javascript-color {
+            background-color: #f1e05a;
+        }
+        
+        .python-color {
+            background-color: #3572A5;
+        }
+        
+        .html-color {
+            background-color: #e34c26;
+        }
+        
+        .css-color {
+            background-color: #563d7c;
+        }
+        
+        .typescript-color {
+            background-color: #3178c6;
+        }
+        
+        .project-stats {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .project-stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        /* 页脚 */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            margin-top: 40px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .footer-links a {
+            color: var(--text-link);
+            text-decoration: none;
+            font-size: 12px;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+        
+        /* 语言标签样式 */
+        .language-tag {
+            display: inline-block;
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 4px 10px;
+            font-size: 12px;
+            margin: 4px 4px 4px 0;
+            color: var(--text-secondary);
         }
     </style>
 </head>
-
 <body>
-
-    <div class="card">
-        <div class="avatar">Me</div>
-
-        <div class="name">个人自媒体主页</div>
-
-        <div class="bio">
-            专注视觉设计、动态效果、前端展示。<br>
-            分享我的作品、项目与生活灵感。
+    <!-- 头部导航 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#"><i class="fas fa-code"></i> 项目</a>
+                    <a href="#"><i class="fas fa-users"></i> 社区</a>
+                    <a href="#"><i class="fas fa-newspaper"></i> 动态</a>
+                    <a href="#"><i class="fas fa-cog"></i> 设置</a>
+                </div>
+            </nav>
         </div>
+    </header>
 
-        <a href="https://t.me/你的Telegram用户名" target="_blank" class="button">
-            联系我：Telegram
-        </a>
+    <!-- 主要内容 -->
+    <div class="container">
+        <div class="main-content">
+            <!-- 个人资料侧边栏 -->
+            <aside class="profile-card">
+                <img src="https://avatars.githubusercontent.com/u/583231?v=4" alt="头像" class="avatar">
+                <h1 class="username">GitHub用户</h1>
+                <p class="user-handle">@githubuser</p>
+                <p class="bio">全栈开发者 | 开源爱好者 | 技术博客作者</p>
+                
+                <div class="stats">
+                    <div class="stat">
+                        <i class="fas fa-users"></i>
+                        <span class="stat-count">24</span>
+                        <span>粉丝</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-user-plus"></i>
+                        <span class="stat-count">12</span>
+                        <span>关注</span>
+                    </div>
+                </div>
+                
+                <div class="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>北京, 中国</span>
+                </div>
+                
+                <a href="https://github.com" class="profile-link" target="_blank">
+                    <i class="fab fa-github"></i> 在GitHub上关注我
+                </a>
+            </aside>
+
+            <!-- 项目部分 -->
+            <main>
+                <div class="projects-header">
+                    <h2>精选项目</h2>
+                    <button class="new-project-btn" onclick="createNewProject()">
+                        <i class="fas fa-plus"></i> 新建项目
+                    </button>
+                </div>
+                
+                <!-- 项目网格 -->
+                <div class="projects-grid" id="projects-grid">
+                    <!-- 项目卡片将通过JavaScript动态生成 -->
+                </div>
+            </main>
+        </div>
     </div>
 
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="copyright">
+                    © 2023 GitHub用户. 保留所有权利。
+                </div>
+                <div class="footer-links">
+                    <a href="#">使用条款</a>
+                    <a href="#">隐私政策</a>
+                    <a href="#">网站地图</a>
+                    <a href="#">联系方式</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 项目数据
+        const projects = [
+            {
+                title: "个人博客系统",
+                description: "基于Node.js和Vue.js构建的个人博客系统，支持Markdown编辑和响应式设计。",
+                language: "JavaScript",
+                stars: 128,
+                forks: 32,
+                updated: "2天前"
+            },
+            {
+                title: "电商平台后端API",
+                description: "使用Spring Boot构建的电商平台后端API，包含用户管理、商品管理和订单处理。",
+                language: "Java",
+                stars: 89,
+                forks: 21,
+                updated: "1周前"
+            },
+            {
+                title: "机器学习实验平台",
+                description: "Python实现的机器学习实验平台，支持多种算法和可视化分析。",
+                language: "Python",
+                stars: 256,
+                forks: 67,
+                updated: "3天前"
+            },
+            {
+                title: "移动应用UI组件库",
+                description: "React Native UI组件库，包含50+可复用的跨平台组件。",
+                language: "TypeScript",
+                stars: 342,
+                forks: 89,
+                updated: "昨天"
+            },
+            {
+                title: "实时聊天应用",
+                description: "使用Socket.io和React构建的实时聊天应用，支持群组和私聊。",
+                language: "JavaScript",
+                stars: 176,
+                forks: 45,
+                updated: "5天前"
+            },
+            {
+                title: "数据可视化仪表盘",
+                description: "基于D3.js的数据可视化仪表盘，支持多种图表类型和数据源。",
+                language: "JavaScript",
+                stars: 94,
+                forks: 18,
+                updated: "2周前"
+            }
+        ];
+
+        // 语言颜色映射
+        const languageColors = {
+            "JavaScript": "javascript-color",
+            "Python": "python-color",
+            "Java": "html-color",
+            "TypeScript": "typescript-color",
+            "HTML": "html-color",
+            "CSS": "css-color"
+        };
+
+        // 生成项目卡片
+        function renderProjects() {
+            const projectsGrid = document.getElementById('projects-grid');
+            projectsGrid.innerHTML = '';
+            
+            projects.forEach(project => {
+                const languageColorClass = languageColors[project.language] || 'javascript-color';
+                
+                const projectCard = document.createElement('div');
+                projectCard.className = 'project-card';
+                projectCard.innerHTML = `
+                    <div class="project-header">
+                        <a href="#" class="project-title">${project.title}</a>
+                        <div class="project-star">
+                            <i class="far fa-star"></i>
+                            <span>${project.stars}</span>
+                        </div>
+                    </div>
+                    <p class="project-description">${project.description}</p>
+                    <div class="project-footer">
+                        <div class="project-language">
+                            <span class="language-color ${languageColorClass}"></span>
+                            <span>${project.language}</span>
+                        </div>
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <i class="far fa-star"></i>
+                                <span>${project.stars}</span>
+                            </div>
+                            <div class="project-stat">
+                                <i class="fas fa-code-branch"></i>
+                                <span>${project.forks}</span>
+                            </div>
+                            <div class="project-stat">
+                                <i class="far fa-clock"></i>
+                                <span>${project.updated}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                projectsGrid.appendChild(projectCard);
+            });
+        }
+
+        // 创建新项目
+        function createNewProject() {
+            const newProject = {
+                title: "新项目",
+                description: "这是一个新创建的项目，点击编辑以添加详细信息。",
+                language: "JavaScript",
+                stars: 0,
+                forks: 0,
+                updated: "刚刚"
+            };
+            
+            projects.unshift(newProject);
+            renderProjects();
+            
+            // 显示成功消息
+            alert("新项目已创建！请编辑项目详细信息。");
+        }
+
+        // 页面加载时渲染项目
+        document.addEventListener('DOMContentLoaded', renderProjects);
+    </script>
 </body>
 </html>
